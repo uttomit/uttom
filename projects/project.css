@@ -1,0 +1,37 @@
+/* Step 1: Colours */
+:root {
+  --black: #45424f;
+  --navy: #001f3f;
+  --navy-light: #0b2f57;
+  --white: #ffffff;
+  --gray: #bdbdbd;
+}
+
+/* Step 2: Basic page settings */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif; background: var(--black); color: var(--white); line-height: 1.5; }
+.container { max-width: 760px; margin: 0 auto; padding: 24px 16px; text-align: center; }
+
+/* Step 3: Heading */
+h1 { font-size: 1.9rem; }
+.intro { color: var(--gray); margin: 2px 0 18px; }
+
+/* Step 4: Project cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; text-align: left; }
+.card { background: var(--navy); padding: 18px; border-radius: 10px; border: 1px solid transparent; }
+.card h2 { margin: 4px 0; font-size: 1.15rem; }
+.tag { color: var(--gray); font-size: .82rem; font-weight: 700; }
+
+/* Step 5: Buttons */
+.button { display: inline-block; margin-top: 12px; padding: 8px 16px; background: var(--navy); color: var(--white); border: 1px solid var(--white); border-radius: 6px; text-decoration: none; font-weight: 700; }
+.back-button { display: table; margin: 0 0 16px; }
+
+/* Step 6: Thank-you message */
+.thank-you { margin-top: 24px; font-weight: 700; }
+
+/* Step 7: Same highlight when the cursor touches a box */
+.card, .button { transition: transform .25s, border-color .25s; }
+.card:hover, .button:hover, .button:focus-visible { transform: scale(1.06); border-color: var(--white); font-weight: 900; }
+.card:hover h2 { font-size: 1.3rem; font-weight: 900; }
+.card:hover p, .card:hover .tag { color: var(--white); font-weight: 700; }
+.button:hover, .button:focus-visible { background: var(--white); color: var(--navy); }
