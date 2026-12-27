@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Step 1: Page settings, title and stylesheet link -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Uttom Roy’s portfolio showcasing skills and interests in HTML5, CSS, JavaScript, Python, Django and machine learning.">
+  <title>Uttom Roy | Personal Portfolio</title>
+  <link rel="stylesheet" href="uttom.css">
+</head>
+<body>
+  <!-- Step 2: Heading -->
+  <div id="header">
+    <h3>UTTOM ROY</h3>
+  </div>
+
+  <!-- Navigation menu -->
+  <nav id="navbar" aria-label="Main navigation">
+    <ul>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#about">About me</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact-info">Contact</a></li>
+      <li><a href="projects/project.html">Projects</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Step 3: Home: introduction and profile card -->
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Personal portfolio</div>
+        <h1>Hi, I’m<br>UTTOM ROY.</h1>
+        <p class="intro">I enjoy creating web pages with Python, HTML and CSS, and exploring how machine learning can solve real-world problems.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact-info">Contact me</a>
+          <a class="btn" href="#about">Learn more</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile">
+        <img class="avatar" src="photo/uttom.jpg" alt="Portrait of UTTOM ROY">
+        <h2>UTTOM ROY</h2>
+        <p>HTML5 · CSS · JavaScript · Python · Django · Machine Learning</p>
+      </aside>
+    </section>
+
+    <!-- Step 4: About me -->
+    <section class="container" id="about">
+      <div class="section-heading">
+        <h2>About me</h2>
+      </div>
+      <div class="about-panel">
+        <p>I’m interested in building clean, useful and responsive web experiences. I work with front-end technologies such as HTML5, CSS and JavaScript, and use Python and Django to develop back-end applications. I’m also expanding my knowledge of machine learning. I enjoy learning new technologies, experimenting with ideas and turning concepts into practical projects.</p>
+      </div>
+    </section>
+
+    <!-- Step 5: Interests and skills cards -->
+    <section class="container" id="skills">
+      <div class="section-heading">
+        <h2>Interests &amp; skills</h2>
+        <p>Technologies and areas I enjoy exploring.</p>
+      </div>
+      <div class="cards" id="slider">
+        <article class="skill-card">
+          <div class="skill-icon">H5</div>
+          <h3>HTML5</h3>
+          <p>Structuring web pages with clear, semantic and accessible markup.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon">CSS</div>
+          <h3>CSS</h3>
+          <p>Designing clean and responsive layouts for different screen sizes.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon">JS</div>
+          <h3>JavaScript</h3>
+          <p>Learning to add interactivity and dynamic behaviour to web pages.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon">Py</div>
+          <h3>Python</h3>
+          <p>Writing Python programs, exploring automation and working with data.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon">Dj</div>
+          <h3>Django</h3>
+          <p>Learning to build database-driven web applications with Python.</p>
+        </article>
+        <article class="skill-card">
+          <div class="skill-icon">ML</div>
+          <h3>Machine Learning</h3>
+          <p>Exploring how intelligent systems learn from data.</p>
+        </article>
+      </div>
+      <div class="slide-buttons">
+        <button class="btn" type="button" id="prev">Previous</button>
+        <button class="btn" type="button" id="next">Next</button>
+      </div>
+    </section>
+
+    <!-- Step 6: Education history -->
+    <section class="container" id="education">
+      <div class="section-heading">
+        <h2>Education</h2>
+        <p>From food and process engineering to information technology.</p>
+      </div>
+      <div class="education-list">
+        <article class="education-card">
+          <div class="education-top">
+            <h3>Kyungsung University, 309, Suyeong-ro, Nam-gu, Busan, South Korea</h3>
+            <span class="education-date">2026 – Present</span>
+          </div>
+          <p><strong>M.Sc. in Global IT Engineering</strong></p>
+          <p>Currently developing my technical knowledge and practical skills in information technology, programming and emerging technologies, building on my previous studies to prepare for a career in IT.</p>
+        </article>
+        <article class="education-card">
+          <div class="education-top">
+            <h3>Hajee Mohammad Danesh Science and Technology University (HSTU), Dinajpur-5200, Bangladesh</h3>
+            <span class="education-date">2018 – 2023</span>
+          </div>
+          <p><strong>B.Sc. in Food and Process Engineering</strong></p>
+          <p>I studied food processing, quality control and industrial operations. Computer application courses introduced me to HTML, CSS, C, C++ and Python, and sparked my interest in technology.</p>
+          <p>During my internship at <strong>Rani Food Industries Limited</strong>, I explored how IT can support food manufacturing, including SQL databases for records, IoT sensors for monitoring temperature, humidity and moisture, and computer vision for detecting defects. I also saw opportunities for Python automation and machine learning, which motivated me to pursue further studies in IT.</p>
+        </article>
+        <article class="education-card">
+          <div class="education-top">
+            <h3>Dhaka Residential Model College (DRMC), Mohammadpur, Dhaka-1207, Bangladesh</h3>
+            <span class="education-date">2012 – 2017</span>
+          </div>
+          <p><strong>Secondary and Higher Secondary Education</strong></p>
+          <p>I completed my SSC in 2015 and HSC in 2017. These years built my foundation in education, discipline, character, patriotism and community service, with memorable experiences in academics and on the playground.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Step 7: Message form -->
+    <section class="container" id="contact">
+      <div class="section-heading">
+        <h2>Send me a message</h2>
+        <p>Have a question or want to connect? Feel free to contact me.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <form id="contactForm">
+            <label for="name">Name
+              <input id="name" name="name" type="text" placeholder="Your name" required>
+            </label>
+            <label for="email">Email
+              <input id="email" name="email" type="email" placeholder="Your email address" required>
+            </label>
+            <label for="message">Message
+              <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
+            </label>
+            <button class="btn primary" type="submit">Send message</button>
+            <p class="form-note">This opens your email app with the message ready to send. It does not store messages on this website.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Step 8: Footer: find me, contact and social media -->
+  <footer id="contact-info">
+    <div class="contact">
+      <div class="contact-box round-box">
+        <h2>Find Me</h2>
+        <a href="https://maps.app.goo.gl/snswR8ksyNzPuUsT7" target="_blank" rel="noopener noreferrer"><img src="photo/location.png" alt="Location"></a>
+      </div>
+      <div class="contact-box email-box">
+        <h2>Contact</h2>
+        <a href="mailto:uttomite@gmail.com"><img src="photo/email.png" alt="Send email"></a>
+        <a class="email-text" href="mailto:uttomite@gmail.com">uttomite@gmail.com</a>
+      </div>
+      <div class="contact-box">
+        <h2>Stay connected</h2>
+        <div class="icon-row">
+          <a href="https://www.facebook.com/uttomit/" target="_blank" rel="noopener noreferrer"><img src="photo/facebook.png" alt="Facebook"></a>
+          <a href="https://www.instagram.com/uttomit/" target="_blank" rel="noopener noreferrer"><img src="photo/instagram.png" alt="Instagram"></a>
+          <a href="https://www.linkedin.com/in/uttomroy/" target="_blank" rel="noopener noreferrer"><img src="photo/linkedin.png" alt="LinkedIn"></a>
+          <a href="https://wa.me/8801810230000" target="_blank" rel="noopener noreferrer"><img src="photo/whatsapp.png" alt="WhatsApp"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Copyright box -->
+  <div class="copyright">© <span id="year"></span> Uttom Roy. Built with curiosity and code.</div>
+
+  <!-- Step 9: Welcome button: stays on the left side, click to go to the top -->
+  <div class="fix-me"><a class="button" href="#header">Welcome</a></div>
+
+  <!-- Step 10: JavaScript: shows the current year and opens the email app -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("contactForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+      const subject = encodeURIComponent("Website message from " + name);
+      const body = encodeURIComponent(
+        "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+      );
+      window.location.href = "mailto:uttomite@gmail.com?subject=" + subject + "&body=" + body;
+    });
+
+    // Skill slideshow: moves one box every 2.5 seconds
+    const slider = document.getElementById("slider");
+    function slide(direction) {
+      const step = slider.querySelector(".skill-card").offsetWidth + 14;
+      const end = slider.scrollWidth - slider.clientWidth - 5;
+      if (direction > 0 && slider.scrollLeft >= end) {
+        slider.scrollTo({ left: 0, behavior: "smooth" });
+      } else if (direction < 0 && slider.scrollLeft <= 5) {
+        slider.scrollTo({ left: slider.scrollWidth, behavior: "smooth" });
+      } else {
+        slider.scrollBy({ left: direction * step, behavior: "smooth" });
+      }
+    }
+    document.getElementById("next").addEventListener("click", () => slide(1));
+    document.getElementById("prev").addEventListener("click", () => slide(-1));
+    setInterval(() => {
+      if (!slider.matches(":hover")) slide(1);
+    }, 2500);
+  </script>
+</body>
+</html>
