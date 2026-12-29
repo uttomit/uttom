@@ -15,6 +15,7 @@ I'm studying for an M.Sc. in Global IT Engineering at Kyungsung University in Bu
 - Hover effects on cards and icons
 - Message form that opens your email app
 - Projects page
+- Final year project preview (pages 1-13 readable, the rest blurred)
 - Location, email and social media links
 
 ## Built With
@@ -26,6 +27,9 @@ HTML5, CSS and JavaScript
     ├── index.html
     ├── uttom.html
     ├── uttom.css
+    ├── uttom.js
+    ├── pdf/
+    │   └── starchfilm.html
     ├── photo/
     └── projects/
         ├── project.html
@@ -37,9 +41,10 @@ HTML5, CSS and JavaScript
 
 Then open http://localhost:8000/uttom.html
 
-## Project
+## Projects
 
 - [Azure Cloud Final Project](https://github.com/uttomit/cloud-final-2026512878)
+- [Preparation and Characterization of Cornstarch Based Biodegradable Film](https://uttomit.github.io/pdf/starchfilm.html)
 
 ## Contact
 
