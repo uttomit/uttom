@@ -83,7 +83,7 @@ h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.08; margin: 8px 0 14p
 .education-card p { margin-top: 8px; font-size: .95rem; }
 .education-card strong { color: var(--white); }
 .highlight { padding: 0 3px; border-radius: 3px; cursor: pointer; transition: background-color .2s, color .2s; }
-.education-card .highlight:hover { background-color: #ffe066; color: #000; }
+.education-card .highlight:hover { background-color: #7b7587; color: #000; }
 
 /* About me and Education: larger and bolder when the cursor touches a box */
 .about-panel, .education-card { transition: transform .25s; }
