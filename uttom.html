@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Step 1: Page settings, title and stylesheet link -->
+<!-- Step 1: Page settings, title, stylesheet and script links -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Uttom Roy’s portfolio showcasing skills and interests in HTML5, CSS, JavaScript, Python, Django and machine learning.">
   <title>UTTOM ROY</title>
   <link rel="stylesheet" href="uttom.css">
+  <script src="uttom.js" defer></script>
 </head>
 <body>
   <!-- Step 2: Heading -->
@@ -121,6 +122,12 @@
           <p><strong>B.Sc. in Food and Process Engineering</strong></p>
           <p>I studied food processing, quality control and industrial operations. Computer application courses introduced me to HTML, CSS, C, C++ and Python, and sparked my interest in technology.</p>
           <p>During my internship at <strong>Rani Food Industries Limited</strong>, I explored how IT can support food manufacturing, including SQL databases for records, IoT sensors for monitoring temperature, humidity and moisture, and computer vision for detecting defects. I also saw opportunities for Python automation and machine learning, which motivated me to pursue further studies in IT.</p>
+          <p>
+            My final-year research project focused on the
+            "<strong>Preparation and Characterization of Cornstarch Based Biodegradable Film</strong>",
+            exploring its potential as a more sustainable and environmentally friendly alternative to conventional plastic.
+            <a href="pdf/starchfilm.html" target="_blank">View the full research project <strong class="highlight">"starchfilm"</strong></a>.
+          </p>
         </article>
         <article class="education-card">
           <div class="education-top">
@@ -152,7 +159,6 @@
               <textarea id="message" name="message" placeholder="Write your message..." required></textarea>
             </label>
             <button class="btn primary" type="submit">Send message</button>
-            <p class="form-note">This opens your email app with the message ready to send. It does not store messages on this website.</p>
           </form>
         </div>
       </div>
@@ -188,40 +194,5 @@
 
   <!-- Step 9: Welcome button: stays on the left side, click to go to the top -->
   <div class="fix-me"><a class="button" href="#header">Welcome</a></div>
-
-  <!-- Step 10: JavaScript: shows the current year and opens the email app -->
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("contactForm").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const message = document.getElementById("message").value.trim();
-      const subject = encodeURIComponent("Website message from " + name);
-      const body = encodeURIComponent(
-        "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
-      );
-      window.location.href = "mailto:uttomite@gmail.com?subject=" + subject + "&body=" + body;
-    });
-
-    // Skill slideshow: moves one box every 2.5 seconds
-    const slider = document.getElementById("slider");
-    function slide(direction) {
-      const step = slider.querySelector(".skill-card").offsetWidth + 14;
-      const end = slider.scrollWidth - slider.clientWidth - 5;
-      if (direction > 0 && slider.scrollLeft >= end) {
-        slider.scrollTo({ left: 0, behavior: "smooth" });
-      } else if (direction < 0 && slider.scrollLeft <= 5) {
-        slider.scrollTo({ left: slider.scrollWidth, behavior: "smooth" });
-      } else {
-        slider.scrollBy({ left: direction * step, behavior: "smooth" });
-      }
-    }
-    document.getElementById("next").addEventListener("click", () => slide(1));
-    document.getElementById("prev").addEventListener("click", () => slide(-1));
-    setInterval(() => {
-      if (!slider.matches(":hover")) slide(1);
-    }, 2500);
-  </script>
 </body>
 </html>
