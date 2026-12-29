@@ -3,11 +3,11 @@
   --black: #45424f;
   --surface: #121212;
   --navy: #121212;
-  --navy-light: #0b2f57;
+  --navy-light: #5e6b7c;
   --white: #ffffff;
   --gray: #bdbdbd;
   --line: #2e2e2e;
-  --bar: #504562; /* header and footer colour */
+  --bar: #86838a; /* header and footer colour */
 }
 
 /* Step 2: Basic page settings */
@@ -19,8 +19,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--white); outline
 .container { width: min(960px, calc(100% - 32px)); margin: 0 auto; }
 
 /* Step 3: Header and menu bar */
-#header { background: var(--bar); margin: 5px; height: 60px; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
-#header h3 { margin: 0; font-size: 1.8rem; letter-spacing: .06em; }
+#header { background: var(--bar); margin: 5px; height: 60px; border-radius: 5px; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; transition: background .25s, border-color .25s; }
+#header h3 { margin: 0; font-size: 1.8rem; letter-spacing: .06em; transition: font-size .25s; }
+#header:hover { background: var(--navy-light); border-color: var(--white); }
+#header:hover h3 { font-size: 2.2rem; font-weight: 900; }
 #navbar { position: sticky; top: 0; z-index: 10; margin: 5px; }
 #navbar ul { list-style-type: none; margin: 0; padding: 10px 5px; text-align: center; background: var(--navy-light); border: 1px solid var(--line); border-radius: 5px; }
 #navbar li { display: inline-block; margin: 0 12px; }
@@ -33,7 +35,7 @@ section { padding: 40px 0; }
 .section-heading p { color: var(--gray); margin: 0; }
 .eyebrow { color: var(--gray); font-size: .85rem; }
 
-/* Step 5: Hero: intro text, buttons and profile card */
+/* Step 5: Hero: intro text and buttons */
 .hero { display: grid; grid-template-columns: 1.4fr .8fr; gap: 40px; align-items: center; padding: 56px 0 40px; }
 h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.08; margin: 8px 0 14px; }
 .intro { color: var(--gray); max-width: 540px; margin: 0; }
@@ -41,29 +43,38 @@ h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.08; margin: 8px 0 14p
 .btn { display: inline-block; padding: 10px 18px; border: 1px solid var(--white); border-radius: 6px; background: transparent; color: var(--white); font: inherit; font-weight: 700; cursor: pointer; }
 .btn.primary { background: var(--white); color: var(--black); }
 .btn:hover { background: var(--navy-light); color: var(--white); }
-.profile-card { background: var(--navy); border-radius: 12px; padding: 22px; text-align: center; }
+
+/* Profile box: slides in and flips from back to front when the page opens */
+.profile-card { position: relative; background: var(--navy); border: 1px solid transparent; border-radius: 12px; padding: 22px; text-align: center; transform-style: preserve-3d; transition: transform .25s; animation: slideFlip 1.6s ease-in-out .2s backwards; }
+.profile-card::after { content: "UTTOM ROY"; position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; background: var(--navy-light); border: 2px solid var(--white); border-radius: 12px; font-size: 1.6rem; font-weight: 900; letter-spacing: .06em; transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden; -webkit-backface-visibility: hidden; pointer-events: none; }
+@keyframes slideFlip {
+  0%   { opacity: 0; transform: perspective(900px) translateX(80px) rotateY(180deg); }
+  35%  { opacity: 1; transform: perspective(900px) translateX(0) rotateY(180deg); }
+  100% { opacity: 1; transform: perspective(900px) translateX(0) rotateY(0deg); }
+}
 .avatar { display: block; width: 160px; height: 160px; margin: 0 auto 14px; border-radius: 50%; object-fit: cover; object-position: center 28%; border: 3px solid var(--white); }
 .profile-card h2 { margin: 0; font-size: 1.2rem; }
 .profile-card p { color: var(--gray); margin: 4px 0 0; font-size: .9rem; }
+.profile-card:hover { transform: scale(1.06); border-color: var(--white); }
+.profile-card:hover h2 { font-size: 1.4rem; font-weight: 900; }
+.profile-card:hover p { font-size: 1rem; font-weight: 700; color: var(--white); }
 
 /* Step 6: Cards: about, form and skill boxes */
 .about-panel, .contact-panel, .skill-card, .education-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
 .about-panel p, .skill-card p, .education-card p { color: var(--gray); margin: 0; }
 .cards { display: flex; gap: 14px; overflow-x: auto; padding: 14px; scroll-snap-type: x mandatory; scroll-padding: 0 14px; scrollbar-width: none; }
+.skill-card { flex: 0 0 calc((100% - 28px) / 3); scroll-snap-align: start; transition: transform .25s; }
 .skill-icon { display: inline-block; min-width: 42px; padding: 6px 8px; border-radius: 6px; background: var(--navy); text-align: center; font-weight: 800; }
 .skill-card h3 { margin: 10px 0 4px; font-size: 1.05rem; }
 .skill-card p { font-size: .93rem; }
-
-/* Skill slideshow: larger and bolder when the cursor touches a box */
-.skill-card { flex: 0 0 calc((100% - 28px) / 3); scroll-snap-align: start; transition: transform .25s; }
-.skill-card:hover { transform: scale(1.06); border-color: var(--white); }
 .skill-card h3, .skill-card p, .skill-icon { transition: font-size .25s; }
+.skill-card:hover { transform: scale(1.06); border-color: var(--white); }
 .skill-card:hover h3 { font-size: 1.3rem; font-weight: 900; }
 .skill-card:hover p { font-size: 1.05rem; font-weight: 700; color: var(--white); }
 .skill-card:hover .skill-icon { font-size: 1.2rem; font-weight: 900; }
 .slide-buttons { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
 
-/* Step 7: Education: cards with a navy left border */
+/* Step 7: Education cards and project link highlight */
 .education-list { display: grid; gap: 14px; }
 .education-card { border-left: 4px solid var(--navy-light); }
 .education-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; }
@@ -71,6 +82,8 @@ h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.08; margin: 8px 0 14p
 .education-date { color: var(--gray); font-size: .88rem; }
 .education-card p { margin-top: 8px; font-size: .95rem; }
 .education-card strong { color: var(--white); }
+.highlight { padding: 0 3px; border-radius: 3px; cursor: pointer; transition: background-color .2s, color .2s; }
+.education-card .highlight:hover { background-color: #ffe066; color: #000; }
 
 /* About me and Education: larger and bolder when the cursor touches a box */
 .about-panel, .education-card { transition: transform .25s; }
@@ -81,16 +94,15 @@ h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); line-height: 1.08; margin: 8px 0 14p
 .education-card:hover p { font-size: 1.02rem; }
 .education-card:hover h3 { font-size: 1.18rem; font-weight: 900; }
 
-/* Step 8: Contact form: inputs and message box */
+/* Step 8: Contact form */
 .contact-grid { max-width: 560px; }
 form { display: grid; gap: 12px; }
 label { font-size: .9rem; font-weight: 700; }
 input, textarea { display: block; width: 100%; margin-top: 5px; padding: 10px 12px; background: var(--black); color: var(--white); border: 1px solid #555; border-radius: 6px; font: inherit; }
 input:focus, textarea:focus { outline: 2px solid var(--white); border-color: transparent; }
 textarea { min-height: 110px; resize: vertical; }
-.form-note { color: var(--gray); font-size: .82rem; margin: 0; }
 
-/* Step 9: Footer: smaller sections */
+/* Step 9: Footer */
 footer { margin: 32px 5px 5px; padding: 10px; background: var(--bar); border-radius: 5px; text-align: center; }
 .contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; max-width: 720px; margin: 0 auto; }
 .contact-box { flex: 1 1 180px; padding: 6px; }
@@ -100,15 +112,9 @@ footer { margin: 32px 5px 5px; padding: 10px; background: var(--bar); border-rad
 .contact img { width: 24px; height: 24px; object-fit: contain; }
 .icon-row { display: flex; justify-content: center; gap: 8px; }
 .email-box { display: flex; flex-direction: column; align-items: center; }
-
-/* Separate copyright box */
 .copyright { margin: 5px; padding: 10px; background: var(--bar); border-radius: 5px; text-align: center; font-size: .85rem; }
-
-/* Icons turn navy blue when the cursor touches them */
 .contact a:hover { background: var(--white); }
 .contact a:hover img { filter: brightness(0) saturate(100%) invert(9%) sepia(98%) saturate(7404%) hue-rotate(247deg) brightness(94%) contrast(117%); }
-
-/* Email address: underline only on hover */
 .contact a.email-text:hover { background: transparent; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Step 10: Welcome button: fixed on the left side */
@@ -125,4 +131,9 @@ footer { margin: 32px 5px 5px; padding: 10px; background: var(--bar); border-rad
 @media (max-width: 480px) {
   .skill-card { flex-basis: 100%; }
   #navbar li { margin: 0 7px; font-size: .85rem; }
+}
+
+/* No flip for visitors who turn motion off */
+@media (prefers-reduced-motion: reduce) {
+  .profile-card { animation: none; }
 }
