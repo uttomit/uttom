@@ -72,3 +72,47 @@ h1 { font-size: 1.9rem; }
   50%, 90% { opacity: 1; transform: translateX(0); }
   100% { opacity: 0; transform: translateX(100%); }
 }
+
+/* Step 9: Live background: a Python program moving from bottom to top */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + 432px);
+  z-index: -1;
+  pointer-events: none;
+  opacity: .3;
+  filter: blur(1.5px);
+  background: url("data:image/svg+xml,\
+%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='432' font-family='monospace' font-size='16' fill='%23b5f5a0'%3E\
+%3Ctext x='20' y='18'%3Eimport random%3C/text%3E\
+%3Ctext x='20' y='42'%3Eskills = ['Python', 'Django', 'ML']%3C/text%3E\
+%3Ctext x='20' y='66'%3Eclass Portfolio:%3C/text%3E\
+%3Ctext x='56' y='90'%3Edef __init__(self, name):%3C/text%3E\
+%3Ctext x='92' y='114'%3Eself.name = name%3C/text%3E\
+%3Ctext x='92' y='138'%3Eself.skills = skills%3C/text%3E\
+%3Ctext x='56' y='162'%3Edef greet(self):%3C/text%3E\
+%3Ctext x='92' y='186'%3Eprint('Hello,', self.name)%3C/text%3E\
+%3Ctext x='56' y='210'%3Edef show(self):%3C/text%3E\
+%3Ctext x='92' y='234'%3Efor skill in self.skills:%3C/text%3E\
+%3Ctext x='128' y='258'%3Eprint('-', skill)%3C/text%3E\
+%3Ctext x='20' y='282'%3Edef pick():%3C/text%3E\
+%3Ctext x='56' y='306'%3Ereturn random.choice(skills)%3C/text%3E\
+%3Ctext x='20' y='330'%3Eapp = Portfolio('Uttom Roy')%3C/text%3E\
+%3Ctext x='20' y='354'%3Eapp.greet()%3C/text%3E\
+%3Ctext x='20' y='378'%3Eapp.show()%3C/text%3E\
+%3Ctext x='20' y='402'%3Etoday = pick()%3C/text%3E\
+%3Ctext x='20' y='426'%3Eprint('Learning', today)%3C/text%3E\
+%3C/svg%3E");
+  animation: code-up 18s linear infinite;
+}
+
+@keyframes code-up {
+  to { transform: translateY(-432px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, .card, .card::after, .thank-you { animation: none; }
+}
